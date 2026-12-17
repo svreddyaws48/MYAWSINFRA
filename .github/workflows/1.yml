@@ -24,4 +24,4 @@ jobs:
         terraform --version
    - name: Print Env
      run: |
-      printenv     
+      echo $AWS_ACCESS_KEY_ID
