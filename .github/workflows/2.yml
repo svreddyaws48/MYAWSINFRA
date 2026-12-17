@@ -5,7 +5,12 @@ jobs:
    runs-on: ubuntu-latest
    steps:
    - name: Checkout
-     uses: actions/checkout@v7
+     uses: actions/checkout@v7  
    - name: OS CMD
      run: |
         ls -l     
+   - name: terraform setup
+     uses: hashicorp/setup-terraform@v4
+     with:
+       terraform_version: "1.17.2"
+       
