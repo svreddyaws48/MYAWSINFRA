@@ -14,7 +14,7 @@ jobs:
    - name: Checkout
      run: |
         git --version
-        git clone https://svreddyaws48:${{ secrets.GITHUB_TOKEN }}@github.com/svreddyaws48/MY8AMCICD.git
+        git clone https://github.com/svreddyaws48/MYAWSINFRA.git
         ls -l  
    - name: Terraform Setup
      run: |
