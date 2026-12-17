@@ -28,5 +28,7 @@ jobs:
        pwd
        ls -l
        terraform init
-       terraform apply -auto-approve       
+       terraform apply -auto-approve   
+      
+        
       
