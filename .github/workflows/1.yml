@@ -1,0 +1,27 @@
+name: WF-10
+on: workflow_dispatch
+env:
+  AWS_ACCESS_KEY_ID: ${{ vars.DEV_AWS_ACCOUNT_ACC_KEY }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.DEV_AWS_ACCOUNT_SEC_KEY }}
+  AWS_REGION: 'ap-southeast-1'
+permissions:
+  contents: read
+  packages: write
+jobs:
+  job1:
+   runs-on: ubuntu-latest
+   steps:
+   - name: Checkout
+     run: |
+        git --version
+        git clone https://svreddyaws48:${{ secrets.GITHUB_TOKEN }}@github.com/svreddyaws48/MY8AMCICD.git
+        ls -l  
+   - name: Terraform Setup
+     run: |
+        wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+        echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+        sudo apt update && sudo apt install terraform -y
+        terraform --version
+   - name: Print Env
+     run: |
+      printenv     
